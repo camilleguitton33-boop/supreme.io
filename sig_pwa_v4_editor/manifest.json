@@ -1,0 +1,8 @@
+{
+  "name": "SIG v4 Editor",
+  "short_name": "SIG v4",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#111827"
+}
