@@ -1,0 +1,7 @@
+body { margin:0; font-family:Arial; }
+.app { display:flex; height:100vh; }
+.sidebar { width:300px; background:#111827; color:white; padding:12px; overflow:auto; }
+#map { flex:1; }
+button { width:100%; margin:6px 0; padding:10px; border:none; cursor:pointer; }
+.score { font-size:36px; text-align:center; margin:10px 0; }
+ul { padding-left:18px; }

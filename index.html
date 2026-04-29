@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIG Offline v4 — Éditeur</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+  <!-- Leaflet.draw -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css"/>
+
+</head>
+<body>
+<div class="app">
+  <div class="sidebar">
+    <h2>🗺️ SIG v4 Éditeur</h2>
+
+    <div class="score" id="score">0</div>
+
+    <button onclick="addPoint()">➕ Ajouter point</button>
+    <button onclick="resetPoints()">♻ Reset</button>
+
+    <hr>
+
+    <h3>Layers</h3>
+    <label><input type="checkbox" checked onchange="toggleMarkers()"> Points</label>
+    <label><input type="checkbox" checked onchange="toggleGalleries()"> Galeries</label>
+    <label><input type="checkbox" checked onchange="toggleGeo()"> GeoJSON</label>
+
+    <hr>
+
+    <h3>Importer</h3>
+    <input type="file" id="fileInput" accept=".json,.geojson"><br>
+    <button onclick="loadGeoJSON()">Importer GeoJSON</button>
+
+    <br><br>
+    <input type="file" id="imageInput" accept="image/*"><br>
+    <button onclick="loadImage()">Importer image</button>
+
+    <hr>
+
+    <h3>Export</h3>
+    <button onclick="exportGeoJSON()">Exporter dessin</button>
+
+    <hr>
+
+    <h3>Points</h3>
+    <ul id="list"></ul>
+  </div>
+
+  <div id="map"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+
+<script src="app.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+</script>
+</body>
+</html>
